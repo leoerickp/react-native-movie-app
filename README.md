@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+# Movies App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native application built with [Expo](https://expo.dev/) that displays information about movies. It securely fetches data from [The Movie Database (TMDB) API](https://www.themoviedb.org/) and follows a clean architecture pattern to ensure optimal maintainability, scalability, and separation of concerns.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+- **Movie Listings:** Browse current, popular, top-rated, and upcoming movies effortlessly.
+- **Movie Details:** View detailed information about specific movies, including their cast and overview.
+- **Clean Architecture:** Well-organized codebase cleanly divided into `core`, `infrastructure`, and `presentation` layers.
+- **Modern Navigation:** Seamless transitions and deep linking capabilities through [Expo Router](https://docs.expo.dev/router/introduction/).
+- **Smooth Animations:** Integrated with `react-native-reanimated` and `react-native-gesture-handler` for a premium user experience.
+- **Type-Safe:** Written entirely in [TypeScript](https://www.typescriptlang.org/) for robust and error-free development.
+
+## 🛠 Tech Stack
+
+- **Framework:** React Native, Expo (v54), Expo Router (v6)
+- **Language:** TypeScript
+- **Networking:** Axios
+- **Navigation:** React Navigation (Stack & Bottom Tabs) under the hood of Expo Router
+- **Animations:** React Native Reanimated
+- **Icons:** Expo Vector Icons
+- **Data Source:** [TMDB API](https://developer.themoviedb.org/docs)
+
+## 📂 Project Structure
+
+This application implements a layered architecture to separate distinct responsibilities within the app:
+
+- **`app/`**: Contains the file-based routing configuration and initial screen bindings used by Expo Router.
+- **`presentation/`**: Home for UI-related code including Screens, Components, and custom React Hooks.
+- **`core/`**: Houses the domain logic, entities (models), and use cases that define the business rules.
+- **`infrastructure/`**: Handles the outside world interfaces, such as TMDB API calls, data transfer objects (DTOs), and mappers.
+- **`config/`**: Manages application-wide configurations, constants, and environment variables.
+- **`assets/`**: Static files like images, fonts, and splash screens.
+
+## ⚙️ Prerequisites
+
+Before you start, make sure you have the following installed on your machine:
+
+- [Node.js](https://nodejs.org/en/) (v18 or newer recommended).
+- `npm` or `yarn`.
+- An active [TMDB Account](https://www.themoviedb.org/) and a generated API Key/Access Token.
+
+## 🚦 Getting Started
+
+1. **Install dependencies:**
+   Make sure you are in the root directory of the project, then run:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Configure Environment Variables:**
+   The app requires a TMDB API key to fetch data. Duplicate the template environment file:
+
+   ```bash
+   cp .env.template .env
+   ```
+
+   Open the `.env` file and provide your TMDB Access Token / API Key.
+
+3. **Start the development server:**
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   Once the terminal prompts the Expo Dev Server options, you can:
+   - Scan the QR code using the **Expo Go** app on your Android or iOS device.
+   - Press **`a`** to launch on an Android Emulator.
+   - Press **`i`** to launch on an iOS Simulator.
+   - Press **`w`** to open in a web browser.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🤝 Contributing
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Contributions, issues, and feature requests are welcome!
+Feel free to check the [issues page](https://github.com/expo/expo/issues) if you want to contribute to the Expo ecosystem itself.
 
-## Get a fresh project
+## 📝 License
 
-When you're ready, run:
+This project is licensed under the MIT License.
 
-```bash
-npm run reset-project
-```
+---
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+_Created with ❤️ using [React Native](https://reactnative.dev/) and [Expo](https://expo.dev/)._
